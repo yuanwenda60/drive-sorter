@@ -99,7 +99,8 @@
     {key:'raw',   name:'RAW 照片', ext:['cr2','cr3','crw','nef','nrw','arw','srf','sr2','dng','raf','orf','rw2','pef','srw','3fr','iiq','x3f','erf','kdc','mos']},
     {key:'photo', name:'照片圖片', ext:['jpg','jpeg','png','tif','tiff','heic','heif','psd','psb','gif','bmp','webp','ai','eps','svg']},
     {key:'audio', name:'聲音', ext:['wav','aif','aiff','mp3','m4a','aac','flac','bwf','ogg','wma']},
-    {key:'proj',  name:'專案檔', ext:['prproj','drp','drt','fcpxml','fcpbundle','aep','aepx','aet','mogrt','c4d','blend','ptx','ptf','sesx','xml','edl','aaf','omf','cube','lut','3dl']},
+    {key:'proj',  name:'專案檔', ext:['prproj','drp','drt','fcpxml','fcpbundle','aep','aepx','aet','mogrt','c4d','blend','ptx','ptf','sesx','edl','aaf','omf','cube','lut','3dl']},
+    {key:'meta',  name:'拍攝附帶檔', ext:['mhl','ale','bin','xml','xmp','thm','smi','bim','md5','sha1']},
     {key:'doc',   name:'文件', ext:['pdf','doc','docx','xls','xlsx','ppt','pptx','key','pages','numbers','txt','rtf','csv','srt','ass','fdx']},
     {key:'other', name:'其他', ext:[]},
     {key:'sys',   name:'系統暫存', ext:[]}
@@ -351,6 +352,9 @@
   document.getElementById('csvBtn').addEventListener('click', exportCSV);
   document.getElementById('picker').addEventListener('change', function(e){
     var list = e.target.files;
+    current = null;
+    document.getElementById('result').classList.add('hidden');
+    document.getElementById('csvBtn').disabled = true;
     if(!list || list.length===0){ statusEl.textContent = '沒有選到檔案，或這個資料夾是空的。'; return; }
     statusEl.textContent = '讀取中…共 '+list.length.toLocaleString()+' 個檔案';
     setTimeout(function(){

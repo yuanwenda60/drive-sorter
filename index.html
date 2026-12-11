@@ -35,6 +35,9 @@
   th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
   th:first-child,td:first-child{text-align:left;white-space:normal;word-break:break-all;min-width:140px}
   th{background:var(--bg);font-weight:600}
+  #projTable th:first-child,#projTable td:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:2px 0 0 var(--line)}
+  #projTable th:first-child{background:var(--bg)}
+  .swipe{font-size:15px;color:var(--accent);margin:0 0 8px}
   .dup{border-bottom:1px solid var(--line);padding:10px 0}
   .dup:last-child{border-bottom:none}
   .dup .name{font-weight:600;word-break:break-all}
@@ -74,6 +77,7 @@
 
     <div class="card">
       <h2>各案子用量（依容量排序）</h2>
+      <p class="swipe">↔ 表格可以左右滑動，右邊還有影片、RAW、聲音、專案檔等各類容量；案名會固定在左邊。</p>
       <div class="tablebox"><table id="projTable"></table></div>
       <p class="legend">「案子」＝硬碟最上層的資料夾名稱；直接放在最上層的散檔歸到「（最上層散檔）」。年份是從路徑裡的 19xx／20xx 推測，找不到就用檔案修改日期。</p>
     </div>
@@ -100,7 +104,8 @@
     {key:'photo', name:'照片圖片', ext:['jpg','jpeg','png','tif','tiff','heic','heif','psd','psb','gif','bmp','webp','ai','eps','svg']},
     {key:'audio', name:'聲音', ext:['wav','aif','aiff','mp3','m4a','aac','flac','bwf','ogg','wma']},
     {key:'proj',  name:'專案檔', ext:['prproj','drp','drt','fcpxml','fcpbundle','aep','aepx','aet','mogrt','c4d','blend','ptx','ptf','sesx','edl','aaf','omf','cube','lut','3dl']},
-    {key:'meta',  name:'拍攝附帶檔', ext:['mhl','ale','bin','xml','xmp','thm','smi','bim','md5','sha1']},
+    {key:'meta',  name:'拍攝附帶檔', ext:['mhl','ale','bin','xml','xmp','thm','smi','bim','md5','sha1','ind','inp','bnp','int']},
+    {key:'cache', name:'剪接快取（可重建）', ext:['dvcc','pfl','pek','cfa','ims','mcdb']},
     {key:'doc',   name:'文件', ext:['pdf','doc','docx','xls','xlsx','ppt','pptx','key','pages','numbers','txt','rtf','csv','srt','ass','fdx']},
     {key:'other', name:'其他', ext:[]},
     {key:'sys',   name:'系統暫存', ext:[]}
